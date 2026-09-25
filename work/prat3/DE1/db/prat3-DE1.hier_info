@@ -1,0 +1,65 @@
+|prat3-DE1
+clk_out <= freq_div:inst.clk_out
+clk_in => freq_div:inst.clk_in
+bit_shifted[0] <= bit_shift:inst2.bit_shifted[0]
+bit_shifted[1] <= bit_shift:inst2.bit_shifted[1]
+bit_shifted[2] <= bit_shift:inst2.bit_shifted[2]
+bit_shifted[3] <= bit_shift:inst2.bit_shifted[3]
+enable => bit_shift:inst2.enable
+direction => bit_shift:inst2.direction
+
+
+|prat3-DE1|freq_div:inst
+clk_in => y_out.CLK
+clk_in => count[0].CLK
+clk_in => count[1].CLK
+clk_in => count[2].CLK
+clk_in => count[3].CLK
+clk_in => count[4].CLK
+clk_in => count[5].CLK
+clk_in => count[6].CLK
+clk_in => count[7].CLK
+clk_in => count[8].CLK
+clk_in => count[9].CLK
+clk_in => count[10].CLK
+clk_in => count[11].CLK
+clk_in => count[12].CLK
+clk_in => count[13].CLK
+clk_in => count[14].CLK
+clk_in => count[15].CLK
+clk_in => count[16].CLK
+clk_in => count[17].CLK
+clk_in => count[18].CLK
+clk_in => count[19].CLK
+clk_in => count[20].CLK
+clk_in => count[21].CLK
+clk_in => count[22].CLK
+clk_in => count[23].CLK
+clk_out <= y_out.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|prat3-DE1|bit_shift:inst2
+clk => nibble[0].CLK
+clk => nibble[1].CLK
+clk => nibble[2].CLK
+clk => nibble[3].CLK
+clk => i[0].CLK
+clk => i[1].CLK
+enable => nibble[0].ENA
+enable => i[1].ENA
+enable => i[0].ENA
+enable => nibble[3].ENA
+enable => nibble[2].ENA
+enable => nibble[1].ENA
+direction => i.OUTPUTSELECT
+direction => i.OUTPUTSELECT
+direction => nibble.OUTPUTSELECT
+direction => nibble.OUTPUTSELECT
+direction => nibble.OUTPUTSELECT
+direction => nibble.OUTPUTSELECT
+bit_shifted[0] <= nibble[0].DB_MAX_OUTPUT_PORT_TYPE
+bit_shifted[1] <= nibble[1].DB_MAX_OUTPUT_PORT_TYPE
+bit_shifted[2] <= nibble[2].DB_MAX_OUTPUT_PORT_TYPE
+bit_shifted[3] <= nibble[3].DB_MAX_OUTPUT_PORT_TYPE
+
+

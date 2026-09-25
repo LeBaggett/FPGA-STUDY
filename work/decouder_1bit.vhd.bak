@@ -1,0 +1,22 @@
+library library IEEE;
+use IEEE.std_logic_1164.all;
+
+entity decouder_1bit is
+  port ( bus_4 : in std_logic_vector(3 downto 0)
+         bit_0 : out bit;
+         bit_1 : out bit;
+         bit_2 : out bit;
+         bit_3 : out bit;
+  );
+end entity decouder_1bit;
+
+architecture rtl3 of decouder_1bit is
+  
+begin
+  
+  bit_0 <= bus_4(0);
+  bit_1 <= bus_4(1);
+  bit_2 <= bus_4(2);
+  bit_3 <= bus_4(3);
+
+end architecture rtl3;

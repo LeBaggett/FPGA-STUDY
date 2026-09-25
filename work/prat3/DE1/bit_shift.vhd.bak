@@ -1,0 +1,41 @@
+library IEEE;
+use IEEE.std_logic_1164.all;
+
+entity bit_shift is
+  port (
+    clk         : in std_logic;
+    enable      : in boolean;
+    bit_shifted : out std_logic_vector(3 downto 0)  
+  );
+end entity bit_shift;
+
+architecture rtl of bit_shift is
+  
+signal bit_4 : std_logic_vector(3 downto 0) := "1000";
+signal i     : natural range 0 to 3 := 3;
+
+begin
+
+  bit_shifted <= bit_4;
+
+
+
+  shift_bit: process(clk)
+
+  begin
+  if enable then
+
+
+    if i = 0 then 
+      i <= 3;
+      bit_4 <= "1000";
+    else
+      bit_4(i) <= '0';
+      bit_4(i - 1) <= '1';
+      i <= i + 1;
+
+    end if;
+  end if; 
+  end process shift_bit; 
+
+end architecture rtl;

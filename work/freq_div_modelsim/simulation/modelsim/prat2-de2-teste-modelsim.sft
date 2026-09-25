@@ -1,0 +1,5 @@
+set tool_name "ModelSim-Altera (VHDL)"
+set corner_file_list {
+	{{"Slow Model"} {prat2-de2-teste-modelsim.vho prat2-de2-teste-modelsim_vhd.sdo}}
+	{{"Fast Model"} {prat2-de2-teste-modelsim_fast.vho prat2-de2-teste-modelsim_vhd_fast.sdo}}
+}

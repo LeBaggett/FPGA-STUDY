@@ -1,0 +1,53 @@
+------------------------------------------------------------
+TimeQuest Timing Analyzer Summary
+------------------------------------------------------------
+
+Type  : Slow Model Setup 'clk_in'
+Slack : -2.845
+TNS   : -44.100
+
+Type  : Slow Model Setup 'freq_div:inst|y_out'
+Slack : -1.952
+TNS   : -29.223
+
+Type  : Slow Model Hold 'clk_in'
+Slack : -2.522
+TNS   : -2.522
+
+Type  : Slow Model Hold 'freq_div:inst|y_out'
+Slack : 0.391
+TNS   : 0.000
+
+Type  : Slow Model Minimum Pulse Width 'clk_in'
+Slack : -1.380
+TNS   : -27.380
+
+Type  : Slow Model Minimum Pulse Width 'freq_div:inst|y_out'
+Slack : -0.500
+TNS   : -18.000
+
+Type  : Fast Model Setup 'clk_in'
+Slack : -0.846
+TNS   : -8.817
+
+Type  : Fast Model Setup 'freq_div:inst|y_out'
+Slack : -0.428
+TNS   : -4.595
+
+Type  : Fast Model Hold 'clk_in'
+Slack : -1.565
+TNS   : -1.565
+
+Type  : Fast Model Hold 'freq_div:inst|y_out'
+Slack : 0.215
+TNS   : 0.000
+
+Type  : Fast Model Minimum Pulse Width 'clk_in'
+Slack : -1.380
+TNS   : -27.380
+
+Type  : Fast Model Minimum Pulse Width 'freq_div:inst|y_out'
+Slack : -0.500
+TNS   : -18.000
+
+------------------------------------------------------------

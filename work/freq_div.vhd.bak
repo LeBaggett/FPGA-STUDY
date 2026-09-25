@@ -1,0 +1,30 @@
+library IEEE;
+use IEEE.std_logic1164.all;
+
+entity freq_div is
+	port ( clk_in : in std_logic;
+		   clk_out: out std_logic);
+end freq_div;
+
+architecture rtl of freq_div is
+begin
+
+	signal count : natural range 0 to 5 := 0;
+	signal y_out : std_logic := '0';
+	div_freq: process (clk_in)
+	begin
+	
+		if rise_edge then
+			if count = 5 then
+				count <= 0;
+			else
+				count += 1;
+				clk_out <= not y_out;
+			end if
+		else
+			
+		end if
+			
+	end process div_freq;	
+
+end rtl;	

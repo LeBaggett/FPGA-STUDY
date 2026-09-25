@@ -1,0 +1,242 @@
+Info: Start Nativelink Simulation process
+
+========= EDA Simulation Settings =====================
+
+Sim Mode              :  Gate
+Family                :  cycloneii
+Quartus root          :  c:/altera/13.0sp1/quartus/bin/
+Quartus sim root      :  c:/altera/13.0sp1/quartus/eda/sim_lib
+Simulation Tool       :  modelsim-altera
+Simulation Language   :  vhdl
+Version               :  93
+Simulation Mode       :  GUI
+Sim Output File       :  prat2-DE2.vho
+Sim SDF file          :  prat2-DE2__vhdl.sdo
+Sim dir               :  simulation\modelsim
+
+=======================================================
+
+Info: Starting NativeLink simulation with ModelSim-Altera software
+Sourced NativeLink script c:/altera/13.0sp1/quartus/common/tcl/internal/nativelink/modelsim.tcl
+Warning: File prat2-DE2_run_msim_gate_vhdl.do already exists - backing up current file as prat2-DE2_run_msim_gate_vhdl.do.bak1
+Probing transcript
+ModelSim-Altera Info: # Reading C:/altera/13.0sp1/modelsim_ase/tcl/vsim/pref.tcl 
+ModelSim-Altera Info: # do prat2-DE2_run_msim_gate_vhdl.do 
+ModelSim-Altera Info: # if {[file exists gate_work]} {
+ModelSim-Altera Info: # 	vdel -lib gate_work -all
+ModelSim-Altera Info: # }
+ModelSim-Altera Info: # vlib gate_work
+ModelSim-Altera Info: # vmap work gate_work
+ModelSim-Altera Info: # Copying C:\altera\13.0sp1\modelsim_ase\win32aloem/../modelsim.ini to modelsim.ini
+ModelSim-Altera Info: # Modifying modelsim.ini
+ModelSim-Altera Warning: # ** Warning: Copied C:\altera\13.0sp1\modelsim_ase\win32aloem/../modelsim.ini to modelsim.ini.
+ModelSim-Altera Info: #          Updated modelsim.ini.
+ModelSim-Altera Info: # 
+ModelSim-Altera Info: # vcom -93 -work work {prat2-DE2.vho}
+ModelSim-Altera Info: # Model Technology ModelSim ALTERA vcom 10.1d Compiler 2012.11 Nov  2 2012
+ModelSim-Altera Info: # -- Loading package STANDARD
+ModelSim-Altera Info: # -- Loading package TEXTIO
+ModelSim-Altera Info: # -- Loading package std_logic_1164
+ModelSim-Altera Info: # -- Loading package VITAL_Timing
+ModelSim-Altera Info: # -- Loading package VITAL_Primitives
+ModelSim-Altera Info: # -- Loading package cycloneii_atom_pack
+ModelSim-Altera Info: # -- Loading package cycloneii_components
+ModelSim-Altera Info: # -- Compiling entity \prat2-DE2\
+ModelSim-Altera Info: # -- Compiling architecture structure of \prat2-DE2\
+ModelSim-Altera Info: # 
+ModelSim-Altera Info: vsim work.\\prat2-DE2\\
+ModelSim-Altera Info: # vsim work.\\prat2-DE2\\ 
+ModelSim-Altera Info: # Loading std.standard
+ModelSim-Altera Info: # Loading std.textio(body)
+ModelSim-Altera Info: # Loading ieee.std_logic_1164(body)
+ModelSim-Altera Info: # Loading ieee.vital_timing(body)
+ModelSim-Altera Info: # Loading ieee.vital_primitives(body)
+ModelSim-Altera Info: # Loading cycloneii.cycloneii_atom_pack(body)
+ModelSim-Altera Info: # Loading cycloneii.cycloneii_components
+ModelSim-Altera Info: # Loading work.\prat2-DE2\(structure)
+ModelSim-Altera Info: # Loading cycloneii.cycloneii_lcell_comb(vital_lcell_comb)
+ModelSim-Altera Info: # Loading cycloneii.cycloneii_lcell_ff(vital_lcell_ff)
+ModelSim-Altera Info: # Loading cycloneii.cycloneii_and1(altvital)
+ModelSim-Altera Info: # Loading ieee.std_logic_arith(body)
+ModelSim-Altera Info: # Loading cycloneii.cycloneii_io(structure)
+ModelSim-Altera Info: # Loading cycloneii.cycloneii_mux21(altvital)
+ModelSim-Altera Info: # Loading cycloneii.cycloneii_dffe(behave)
+ModelSim-Altera Info: # Loading cycloneii.cycloneii_asynch_io(behave)
+ModelSim-Altera Info: # Loading cycloneii.cycloneii_clkctrl(vital_clkctrl)
+ModelSim-Altera Info: # Loading cycloneii.cycloneii_ena_reg(behave)
+ModelSim-Altera Warning: # ** Warning: Design size of 2 instances exceeds ModelSim ALTERA recommended capacity.
+ModelSim-Altera Info: # This may because you are loading cell libraries which are not recommended with
+ModelSim-Altera Info: # the ModelSim Altera version. Expect performance to be adversely affected.
+ModelSim-Altera Info: add wave -position insertpoint  \
+ModelSim-Altera Info: {sim:/\prat2-DE2\/PIN_AE23} \
+ModelSim-Altera Info: {sim:/\prat2-DE2\/pin_name1} \
+ModelSim-Altera Info: {sim:/\prat2-DE2\/LED} \
+ModelSim-Altera Info: {sim:/\prat2-DE2\/gnd} \
+ModelSim-Altera Info: {sim:/\prat2-DE2\/vcc} \
+ModelSim-Altera Info: {sim:/\prat2-DE2\/unknown} \
+ModelSim-Altera Info: {sim:/\prat2-DE2\/devoe} \
+ModelSim-Altera Info: {sim:/\prat2-DE2\/devclrn} \
+ModelSim-Altera Info: {sim:/\prat2-DE2\/devpor} \
+ModelSim-Altera Info: {sim:/\prat2-DE2\/ww_devoe} \
+ModelSim-Altera Info: {sim:/\prat2-DE2\/ww_devclrn} \
+ModelSim-Altera Info: {sim:/\prat2-DE2\/ww_devpor} \
+ModelSim-Altera Info: {sim:/\prat2-DE2\/ww_PIN_AE23} \
+ModelSim-Altera Info: {sim:/\prat2-DE2\/ww_pin_name1} \
+ModelSim-Altera Info: {sim:/\prat2-DE2\/ww_LED} \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst|y_out~clkctrl_INCLK_bus\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\pin_name1~clkctrl_INCLK_bus\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst|Add0~2_combout\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst|Add0~8_combout\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst|Add0~16_combout\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst|Add0~30_combout\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst|Add0~47\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst|Add0~48_combout\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst2|Add1~2_combout\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst2|Add1~16_combout\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst2|Add1~30_combout\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst2|Add1~34_combout\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst|Equal0~3_combout\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst2|Equal0~3_combout\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst2|Equal0~5_combout\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst|count~9_combout\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\pin_name1~combout\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\pin_name1~clkctrl_outclk\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst|Add0~0_combout\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst|count~1_combout\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst|Add0~1\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst|Add0~3\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst|Add0~5\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst|Add0~6_combout\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst|Add0~7\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst|Add0~9\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst|Add0~10_combout\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst|Add0~11\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst|Add0~12_combout\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst|count~0_combout\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst|Add0~13\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst|Add0~14_combout\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst|Add0~15\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst|Add0~17\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst|Add0~18_combout\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst|Add0~19\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst|Add0~20_combout\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst|Add0~21\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst|Add0~23\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst|Add0~24_combout\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst|count~3_combout\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst|Add0~25\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst|Add0~26_combout\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst|count~4_combout\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst|Add0~27\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst|Add0~28_combout\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst|count~5_combout\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst|Add0~29\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst|Add0~31\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst|Add0~33\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst|Add0~35\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst|Add0~36_combout\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst|count~7_combout\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst|Add0~34_combout\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst|Add0~32_combout\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst|count~6_combout\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst|Equal0~5_combout\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst|Add0~37\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst|Add0~38_combout\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst|count~8_combout\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst|Add0~39\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst|Add0~40_combout\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst|count~10_combout\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst|Add0~41\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst|Add0~42_combout\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst|count~11_combout\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst|Add0~43\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst|Add0~44_combout\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst|count~12_combout\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst|Add0~45\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst|Add0~46_combout\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst|Equal0~6_combout\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst|Add0~4_combout\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst|Equal0~1_combout\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst|Add0~22_combout\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst|count~2_combout\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst|Equal0~2_combout\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst|Equal0~0_combout\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst|Equal0~4_combout\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst|Equal0~7_combout\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst|y_out~0_combout\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst|y_out~regout\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst|y_out~clkctrl_outclk\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst2|i\[0\]~3_combout\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst2|Add1~0_combout\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst2|div~0_combout\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst2|Add1~1\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst2|Add1~3\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst2|Add1~5\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst2|Add1~6_combout\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst2|Add1~7\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst2|Add1~9\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst2|Add1~10_combout\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst2|Add1~11\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst2|Add1~12_combout\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst2|div~1_combout\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst2|Add1~13\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst2|Add1~14_combout\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst2|Add1~15\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst2|Add1~17\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst2|Add1~18_combout\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst2|Add1~19\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst2|Add1~20_combout\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst2|Add1~21\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst2|Add1~22_combout\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst2|div~2_combout\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst2|Add1~23\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst2|Add1~24_combout\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst2|div~3_combout\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst2|Add1~25\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst2|Add1~26_combout\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst2|div~4_combout\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst2|Add1~27\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst2|Add1~28_combout\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst2|div~5_combout\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst2|Add1~29\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst2|Add1~31\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst2|Add1~32_combout\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst2|div~6_combout\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst2|Add1~33\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst2|Add1~35\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst2|Add1~36_combout\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst2|div~7_combout\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst2|Add1~37\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst2|Add1~38_combout\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst2|div~8_combout\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst2|Add1~39\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst2|Add1~40_combout\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst2|div~10_combout\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst2|Add1~41\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst2|Add1~42_combout\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst2|div~11_combout\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst2|Add1~43\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst2|Add1~44_combout\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst2|div~12_combout\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst2|Add1~45\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst2|Add1~46_combout\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst2|Equal0~6_combout\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst2|Add1~47\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst2|Add1~48_combout\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst2|div~9_combout\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst2|Add1~4_combout\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst2|Equal0~0_combout\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst2|Equal0~2_combout\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst2|Add1~8_combout\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst2|Equal0~1_combout\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst2|Equal0~4_combout\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst2|Equal0~7_combout\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst2|i\[2\]~1_combout\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst2|i~0_combout\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst2|i~2_combout\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst|count\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst2|i\\ \
+ModelSim-Altera Info: sim:/\\prat2-DE2\\/\\inst2|div\\
+ModelSim-Altera Info: run -all
+ModelSim-Altera Info: run
+Info: NativeLink simulation flow was successful

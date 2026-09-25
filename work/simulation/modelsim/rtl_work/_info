@@ -1,0 +1,110 @@
+m255
+K3
+13
+cModel Technology
+Z0 dC:\altera\13.0sp1\work\simulation\modelsim
+Ecount_4bits
+Z1 w1789833018
+Z2 DPx3 std 6 textio 0 22 5>J:;AW>W0[[dW0I6EN1Q0
+Z3 DPx4 ieee 14 std_logic_1164 0 22 5=aWaoGZSMWIcH0i^f`XF1
+Z4 dC:\altera\13.0sp1\work\simulation\modelsim
+Z5 8C:/altera/13.0sp1/work/count_4bits.vhd
+Z6 FC:/altera/13.0sp1/work/count_4bits.vhd
+l0
+L4
+V[HH1o7JdozfZUH6<8hI>^1
+!s100 NcbOQQanzR6AGWXnZCZKd2
+Z7 OV;C;10.1d;51
+31
+!i10b 1
+Z8 !s108 1789834088.537000
+Z9 !s90 -reportprogress|300|-93|-work|work|C:/altera/13.0sp1/work/count_4bits.vhd|
+Z10 !s107 C:/altera/13.0sp1/work/count_4bits.vhd|
+Z11 o-93 -work work -O0
+Z12 tExplicit 1
+Artl2
+R2
+R3
+DEx4 work 11 count_4bits 0 22 [HH1o7JdozfZUH6<8hI>^1
+l21
+L13
+VXh8ePATG0E_`_lM_A9VZN0
+!s100 L<DJfVf<DN>_YSlHkL[=f3
+R7
+31
+!i10b 1
+R8
+R9
+R10
+R11
+R12
+Edecouder_1bit
+Z13 w1789832988
+R2
+R3
+R4
+Z14 8C:/altera/13.0sp1/work/decouder_1bit.vhd
+Z15 FC:/altera/13.0sp1/work/decouder_1bit.vhd
+l0
+L4
+VAOY`L0:X5cBJ<Kfi_>Ezo2
+R7
+31
+Z16 !s108 1789834085.693000
+Z17 !s90 -reportprogress|300|-93|-work|work|C:/altera/13.0sp1/work/decouder_1bit.vhd|
+Z18 !s107 C:/altera/13.0sp1/work/decouder_1bit.vhd|
+R11
+R12
+!s100 <bjKfm[V:RaBKbUjdME]i1
+!i10b 1
+Artl3
+R2
+R3
+DEx4 work 13 decouder_1bit 0 22 AOY`L0:X5cBJ<Kfi_>Ezo2
+l15
+L13
+VYb2Q<95mXWV@jbW6olad@1
+R7
+31
+R16
+R17
+R18
+R11
+R12
+!s100 :36e@HF]32Fcjo_GEA2;d0
+!i10b 1
+Efreq_div
+Z19 w1789831418
+R2
+R3
+R4
+Z20 8C:/altera/13.0sp1/work/freq_div.vhd
+Z21 FC:/altera/13.0sp1/work/freq_div.vhd
+l0
+L4
+V1Q?1`j4IOMkGY;hSDR5@=2
+R7
+31
+Z22 !s108 1789834088.396000
+Z23 !s90 -reportprogress|300|-93|-work|work|C:/altera/13.0sp1/work/freq_div.vhd|
+Z24 !s107 C:/altera/13.0sp1/work/freq_div.vhd|
+R11
+R12
+!s100 4B4C]EgSPLh:MEmz95jhJ3
+!i10b 1
+Artl
+R2
+R3
+DEx4 work 8 freq_div 0 22 1Q?1`j4IOMkGY;hSDR5@=2
+l15
+L11
+VL__57[;hiT;mdo]M2iXlS2
+R7
+31
+R22
+R23
+R24
+R11
+R12
+!s100 D@zF4kUITjh9NhXM9bz250
+!i10b 1

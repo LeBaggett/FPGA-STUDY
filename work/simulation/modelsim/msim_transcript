@@ -1,0 +1,219 @@
+# Reading C:/altera/13.0sp1/modelsim_ase/tcl/vsim/pref.tcl 
+# do prat2-DE2_run_msim_gate_vhdl.do 
+# if {[file exists gate_work]} {
+# 	vdel -lib gate_work -all
+# }
+# vlib gate_work
+# vmap work gate_work
+# Copying C:\altera\13.0sp1\modelsim_ase\win32aloem/../modelsim.ini to modelsim.ini
+# Modifying modelsim.ini
+# ** Warning: Copied C:\altera\13.0sp1\modelsim_ase\win32aloem/../modelsim.ini to modelsim.ini.
+#          Updated modelsim.ini.
+# 
+# vcom -93 -work work {prat2-DE2.vho}
+# Model Technology ModelSim ALTERA vcom 10.1d Compiler 2012.11 Nov  2 2012
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package VITAL_Timing
+# -- Loading package VITAL_Primitives
+# -- Loading package cycloneii_atom_pack
+# -- Loading package cycloneii_components
+# -- Compiling entity \prat2-DE2\
+# -- Compiling architecture structure of \prat2-DE2\
+# 
+vsim work.\\prat2-DE2\\
+# vsim work.\\prat2-DE2\\ 
+# Loading std.standard
+# Loading std.textio(body)
+# Loading ieee.std_logic_1164(body)
+# Loading ieee.vital_timing(body)
+# Loading ieee.vital_primitives(body)
+# Loading cycloneii.cycloneii_atom_pack(body)
+# Loading cycloneii.cycloneii_components
+# Loading work.\prat2-DE2\(structure)
+# Loading cycloneii.cycloneii_lcell_comb(vital_lcell_comb)
+# Loading cycloneii.cycloneii_lcell_ff(vital_lcell_ff)
+# Loading cycloneii.cycloneii_and1(altvital)
+# Loading ieee.std_logic_arith(body)
+# Loading cycloneii.cycloneii_io(structure)
+# Loading cycloneii.cycloneii_mux21(altvital)
+# Loading cycloneii.cycloneii_dffe(behave)
+# Loading cycloneii.cycloneii_asynch_io(behave)
+# Loading cycloneii.cycloneii_clkctrl(vital_clkctrl)
+# Loading cycloneii.cycloneii_ena_reg(behave)
+# ** Warning: Design size of 2 instances exceeds ModelSim ALTERA recommended capacity.
+# This may because you are loading cell libraries which are not recommended with
+# the ModelSim Altera version. Expect performance to be adversely affected.
+add wave -position insertpoint  \
+{sim:/\prat2-DE2\/PIN_AE23} \
+{sim:/\prat2-DE2\/pin_name1} \
+{sim:/\prat2-DE2\/LED} \
+{sim:/\prat2-DE2\/gnd} \
+{sim:/\prat2-DE2\/vcc} \
+{sim:/\prat2-DE2\/unknown} \
+{sim:/\prat2-DE2\/devoe} \
+{sim:/\prat2-DE2\/devclrn} \
+{sim:/\prat2-DE2\/devpor} \
+{sim:/\prat2-DE2\/ww_devoe} \
+{sim:/\prat2-DE2\/ww_devclrn} \
+{sim:/\prat2-DE2\/ww_devpor} \
+{sim:/\prat2-DE2\/ww_PIN_AE23} \
+{sim:/\prat2-DE2\/ww_pin_name1} \
+{sim:/\prat2-DE2\/ww_LED} \
+sim:/\\prat2-DE2\\/\\inst|y_out~clkctrl_INCLK_bus\\ \
+sim:/\\prat2-DE2\\/\\pin_name1~clkctrl_INCLK_bus\\ \
+sim:/\\prat2-DE2\\/\\inst|Add0~2_combout\\ \
+sim:/\\prat2-DE2\\/\\inst|Add0~8_combout\\ \
+sim:/\\prat2-DE2\\/\\inst|Add0~16_combout\\ \
+sim:/\\prat2-DE2\\/\\inst|Add0~30_combout\\ \
+sim:/\\prat2-DE2\\/\\inst|Add0~47\\ \
+sim:/\\prat2-DE2\\/\\inst|Add0~48_combout\\ \
+sim:/\\prat2-DE2\\/\\inst2|Add1~2_combout\\ \
+sim:/\\prat2-DE2\\/\\inst2|Add1~16_combout\\ \
+sim:/\\prat2-DE2\\/\\inst2|Add1~30_combout\\ \
+sim:/\\prat2-DE2\\/\\inst2|Add1~34_combout\\ \
+sim:/\\prat2-DE2\\/\\inst|Equal0~3_combout\\ \
+sim:/\\prat2-DE2\\/\\inst2|Equal0~3_combout\\ \
+sim:/\\prat2-DE2\\/\\inst2|Equal0~5_combout\\ \
+sim:/\\prat2-DE2\\/\\inst|count~9_combout\\ \
+sim:/\\prat2-DE2\\/\\pin_name1~combout\\ \
+sim:/\\prat2-DE2\\/\\pin_name1~clkctrl_outclk\\ \
+sim:/\\prat2-DE2\\/\\inst|Add0~0_combout\\ \
+sim:/\\prat2-DE2\\/\\inst|count~1_combout\\ \
+sim:/\\prat2-DE2\\/\\inst|Add0~1\\ \
+sim:/\\prat2-DE2\\/\\inst|Add0~3\\ \
+sim:/\\prat2-DE2\\/\\inst|Add0~5\\ \
+sim:/\\prat2-DE2\\/\\inst|Add0~6_combout\\ \
+sim:/\\prat2-DE2\\/\\inst|Add0~7\\ \
+sim:/\\prat2-DE2\\/\\inst|Add0~9\\ \
+sim:/\\prat2-DE2\\/\\inst|Add0~10_combout\\ \
+sim:/\\prat2-DE2\\/\\inst|Add0~11\\ \
+sim:/\\prat2-DE2\\/\\inst|Add0~12_combout\\ \
+sim:/\\prat2-DE2\\/\\inst|count~0_combout\\ \
+sim:/\\prat2-DE2\\/\\inst|Add0~13\\ \
+sim:/\\prat2-DE2\\/\\inst|Add0~14_combout\\ \
+sim:/\\prat2-DE2\\/\\inst|Add0~15\\ \
+sim:/\\prat2-DE2\\/\\inst|Add0~17\\ \
+sim:/\\prat2-DE2\\/\\inst|Add0~18_combout\\ \
+sim:/\\prat2-DE2\\/\\inst|Add0~19\\ \
+sim:/\\prat2-DE2\\/\\inst|Add0~20_combout\\ \
+sim:/\\prat2-DE2\\/\\inst|Add0~21\\ \
+sim:/\\prat2-DE2\\/\\inst|Add0~23\\ \
+sim:/\\prat2-DE2\\/\\inst|Add0~24_combout\\ \
+sim:/\\prat2-DE2\\/\\inst|count~3_combout\\ \
+sim:/\\prat2-DE2\\/\\inst|Add0~25\\ \
+sim:/\\prat2-DE2\\/\\inst|Add0~26_combout\\ \
+sim:/\\prat2-DE2\\/\\inst|count~4_combout\\ \
+sim:/\\prat2-DE2\\/\\inst|Add0~27\\ \
+sim:/\\prat2-DE2\\/\\inst|Add0~28_combout\\ \
+sim:/\\prat2-DE2\\/\\inst|count~5_combout\\ \
+sim:/\\prat2-DE2\\/\\inst|Add0~29\\ \
+sim:/\\prat2-DE2\\/\\inst|Add0~31\\ \
+sim:/\\prat2-DE2\\/\\inst|Add0~33\\ \
+sim:/\\prat2-DE2\\/\\inst|Add0~35\\ \
+sim:/\\prat2-DE2\\/\\inst|Add0~36_combout\\ \
+sim:/\\prat2-DE2\\/\\inst|count~7_combout\\ \
+sim:/\\prat2-DE2\\/\\inst|Add0~34_combout\\ \
+sim:/\\prat2-DE2\\/\\inst|Add0~32_combout\\ \
+sim:/\\prat2-DE2\\/\\inst|count~6_combout\\ \
+sim:/\\prat2-DE2\\/\\inst|Equal0~5_combout\\ \
+sim:/\\prat2-DE2\\/\\inst|Add0~37\\ \
+sim:/\\prat2-DE2\\/\\inst|Add0~38_combout\\ \
+sim:/\\prat2-DE2\\/\\inst|count~8_combout\\ \
+sim:/\\prat2-DE2\\/\\inst|Add0~39\\ \
+sim:/\\prat2-DE2\\/\\inst|Add0~40_combout\\ \
+sim:/\\prat2-DE2\\/\\inst|count~10_combout\\ \
+sim:/\\prat2-DE2\\/\\inst|Add0~41\\ \
+sim:/\\prat2-DE2\\/\\inst|Add0~42_combout\\ \
+sim:/\\prat2-DE2\\/\\inst|count~11_combout\\ \
+sim:/\\prat2-DE2\\/\\inst|Add0~43\\ \
+sim:/\\prat2-DE2\\/\\inst|Add0~44_combout\\ \
+sim:/\\prat2-DE2\\/\\inst|count~12_combout\\ \
+sim:/\\prat2-DE2\\/\\inst|Add0~45\\ \
+sim:/\\prat2-DE2\\/\\inst|Add0~46_combout\\ \
+sim:/\\prat2-DE2\\/\\inst|Equal0~6_combout\\ \
+sim:/\\prat2-DE2\\/\\inst|Add0~4_combout\\ \
+sim:/\\prat2-DE2\\/\\inst|Equal0~1_combout\\ \
+sim:/\\prat2-DE2\\/\\inst|Add0~22_combout\\ \
+sim:/\\prat2-DE2\\/\\inst|count~2_combout\\ \
+sim:/\\prat2-DE2\\/\\inst|Equal0~2_combout\\ \
+sim:/\\prat2-DE2\\/\\inst|Equal0~0_combout\\ \
+sim:/\\prat2-DE2\\/\\inst|Equal0~4_combout\\ \
+sim:/\\prat2-DE2\\/\\inst|Equal0~7_combout\\ \
+sim:/\\prat2-DE2\\/\\inst|y_out~0_combout\\ \
+sim:/\\prat2-DE2\\/\\inst|y_out~regout\\ \
+sim:/\\prat2-DE2\\/\\inst|y_out~clkctrl_outclk\\ \
+sim:/\\prat2-DE2\\/\\inst2|i\[0\]~3_combout\\ \
+sim:/\\prat2-DE2\\/\\inst2|Add1~0_combout\\ \
+sim:/\\prat2-DE2\\/\\inst2|div~0_combout\\ \
+sim:/\\prat2-DE2\\/\\inst2|Add1~1\\ \
+sim:/\\prat2-DE2\\/\\inst2|Add1~3\\ \
+sim:/\\prat2-DE2\\/\\inst2|Add1~5\\ \
+sim:/\\prat2-DE2\\/\\inst2|Add1~6_combout\\ \
+sim:/\\prat2-DE2\\/\\inst2|Add1~7\\ \
+sim:/\\prat2-DE2\\/\\inst2|Add1~9\\ \
+sim:/\\prat2-DE2\\/\\inst2|Add1~10_combout\\ \
+sim:/\\prat2-DE2\\/\\inst2|Add1~11\\ \
+sim:/\\prat2-DE2\\/\\inst2|Add1~12_combout\\ \
+sim:/\\prat2-DE2\\/\\inst2|div~1_combout\\ \
+sim:/\\prat2-DE2\\/\\inst2|Add1~13\\ \
+sim:/\\prat2-DE2\\/\\inst2|Add1~14_combout\\ \
+sim:/\\prat2-DE2\\/\\inst2|Add1~15\\ \
+sim:/\\prat2-DE2\\/\\inst2|Add1~17\\ \
+sim:/\\prat2-DE2\\/\\inst2|Add1~18_combout\\ \
+sim:/\\prat2-DE2\\/\\inst2|Add1~19\\ \
+sim:/\\prat2-DE2\\/\\inst2|Add1~20_combout\\ \
+sim:/\\prat2-DE2\\/\\inst2|Add1~21\\ \
+sim:/\\prat2-DE2\\/\\inst2|Add1~22_combout\\ \
+sim:/\\prat2-DE2\\/\\inst2|div~2_combout\\ \
+sim:/\\prat2-DE2\\/\\inst2|Add1~23\\ \
+sim:/\\prat2-DE2\\/\\inst2|Add1~24_combout\\ \
+sim:/\\prat2-DE2\\/\\inst2|div~3_combout\\ \
+sim:/\\prat2-DE2\\/\\inst2|Add1~25\\ \
+sim:/\\prat2-DE2\\/\\inst2|Add1~26_combout\\ \
+sim:/\\prat2-DE2\\/\\inst2|div~4_combout\\ \
+sim:/\\prat2-DE2\\/\\inst2|Add1~27\\ \
+sim:/\\prat2-DE2\\/\\inst2|Add1~28_combout\\ \
+sim:/\\prat2-DE2\\/\\inst2|div~5_combout\\ \
+sim:/\\prat2-DE2\\/\\inst2|Add1~29\\ \
+sim:/\\prat2-DE2\\/\\inst2|Add1~31\\ \
+sim:/\\prat2-DE2\\/\\inst2|Add1~32_combout\\ \
+sim:/\\prat2-DE2\\/\\inst2|div~6_combout\\ \
+sim:/\\prat2-DE2\\/\\inst2|Add1~33\\ \
+sim:/\\prat2-DE2\\/\\inst2|Add1~35\\ \
+sim:/\\prat2-DE2\\/\\inst2|Add1~36_combout\\ \
+sim:/\\prat2-DE2\\/\\inst2|div~7_combout\\ \
+sim:/\\prat2-DE2\\/\\inst2|Add1~37\\ \
+sim:/\\prat2-DE2\\/\\inst2|Add1~38_combout\\ \
+sim:/\\prat2-DE2\\/\\inst2|div~8_combout\\ \
+sim:/\\prat2-DE2\\/\\inst2|Add1~39\\ \
+sim:/\\prat2-DE2\\/\\inst2|Add1~40_combout\\ \
+sim:/\\prat2-DE2\\/\\inst2|div~10_combout\\ \
+sim:/\\prat2-DE2\\/\\inst2|Add1~41\\ \
+sim:/\\prat2-DE2\\/\\inst2|Add1~42_combout\\ \
+sim:/\\prat2-DE2\\/\\inst2|div~11_combout\\ \
+sim:/\\prat2-DE2\\/\\inst2|Add1~43\\ \
+sim:/\\prat2-DE2\\/\\inst2|Add1~44_combout\\ \
+sim:/\\prat2-DE2\\/\\inst2|div~12_combout\\ \
+sim:/\\prat2-DE2\\/\\inst2|Add1~45\\ \
+sim:/\\prat2-DE2\\/\\inst2|Add1~46_combout\\ \
+sim:/\\prat2-DE2\\/\\inst2|Equal0~6_combout\\ \
+sim:/\\prat2-DE2\\/\\inst2|Add1~47\\ \
+sim:/\\prat2-DE2\\/\\inst2|Add1~48_combout\\ \
+sim:/\\prat2-DE2\\/\\inst2|div~9_combout\\ \
+sim:/\\prat2-DE2\\/\\inst2|Add1~4_combout\\ \
+sim:/\\prat2-DE2\\/\\inst2|Equal0~0_combout\\ \
+sim:/\\prat2-DE2\\/\\inst2|Equal0~2_combout\\ \
+sim:/\\prat2-DE2\\/\\inst2|Add1~8_combout\\ \
+sim:/\\prat2-DE2\\/\\inst2|Equal0~1_combout\\ \
+sim:/\\prat2-DE2\\/\\inst2|Equal0~4_combout\\ \
+sim:/\\prat2-DE2\\/\\inst2|Equal0~7_combout\\ \
+sim:/\\prat2-DE2\\/\\inst2|i\[2\]~1_combout\\ \
+sim:/\\prat2-DE2\\/\\inst2|i~0_combout\\ \
+sim:/\\prat2-DE2\\/\\inst2|i~2_combout\\ \
+sim:/\\prat2-DE2\\/\\inst|count\\ \
+sim:/\\prat2-DE2\\/\\inst2|i\\ \
+sim:/\\prat2-DE2\\/\\inst2|div\\
+run -all
+run
