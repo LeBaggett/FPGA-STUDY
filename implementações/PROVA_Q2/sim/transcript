@@ -1,0 +1,30 @@
+# do testar.do 
+# Model Technology ModelSim ALTERA vcom 10.1d Compiler 2012.11 Nov  2 2012
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling package config
+# Model Technology ModelSim ALTERA vcom 10.1d Compiler 2012.11 Nov  2 2012
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Compiling entity moore
+# -- Compiling architecture rtl of moore
+# Model Technology ModelSim ALTERA vcom 10.1d Compiler 2012.11 Nov  2 2012
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling entity teste
+# -- Compiling architecture tb of teste
+# -- Loading package NUMERIC_STD
+# -- Loading entity moore
+# vsim work.teste 
+# Loading std.standard
+# Loading std.textio(body)
+# Loading ieee.std_logic_1164(body)
+# Loading ieee.numeric_std(body)
+# Loading work.teste(tb)
+# Loading work.moore(rtl)
+# ** Note: PASSOU Q2: passos, estado e saida Moore
+#    Time: 111 ns  Iteration: 0  Instance: /teste

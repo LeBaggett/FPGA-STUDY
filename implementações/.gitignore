@@ -3,3 +3,8 @@ incremental_db/
 output_files/
 *.log
 *.qws
+sim/work/
+sim/transcript
+sim/modelsim.ini
+sim/*.wlf
+sim/*.log

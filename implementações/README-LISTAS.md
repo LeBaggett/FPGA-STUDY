@@ -1,5 +1,7 @@
 # Projetos por lista
 
+**Simulado em duas questões:** [teclado, contador e PWM/SPWM + máquina de Moore](README-PROVA.md).
+
 Cada pasta abaixo é um projeto independente. Escolha a lista e depois o kit. O Quartus usa `topo.vhd` como topo da hierarquia, e os fontes de cada lista ficam em sua própria pasta `src`. A pasta [`projetos`](projetos) mantém o integrador anterior.
 
 | Lista | Pasta | Exercício principal | Controles |
