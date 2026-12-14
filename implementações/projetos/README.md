@@ -1,5 +1,7 @@
 # Laboratório TAED em VHDL • DE1 e DE2
 
+**[Guia de prova por módulo](GUIA_PROVA.md)** · [Constantes para editar antes da compilação](src/config_prova.vhd)
+
 Para começar, deixe SW7..0 em zero, pressione KEY0 e veja os segundos em HEX1..0. Aperte KEY3 duas vezes e ligue SW1. Os LEDs verdes giram a cada meio segundo. Mude SW0 e observe a palavra FPGA trocar de sentido e velocidade.
 
 ## Abrir no Quartus II 13.0 SP1
@@ -14,7 +16,7 @@ Este Quartus recusou o caminho com acentos. Em PowerShell, dentro de `implementa
 ~~~
 
 1. Abra Q:\DE1\integrador.qpf ou Q:\DE2\integrador.qpf por File → Open Project. Use a letra exibida pelo script. Mantenha a pasta src ao lado das duas pastas dos kits.
-2. Na hierarquia, abra **integrador.bdf**. Os nove símbolos têm arquivos .bsf. Fios com o mesmo nome são a mesma rede elétrica. Por exemplo, siga segundo de divisor até contadores e movimento. Os pinos físicos estão à direita. Use Zoom Fit.
+2. Na hierarquia, abra **integrador.bdf**. Os dez símbolos têm arquivos .bsf. Fios com o mesmo nome são a mesma rede elétrica. Por exemplo, siga segundo de divisor até contadores e movimento. Os pinos físicos estão à direita. Use Zoom Fit.
 3. Para alterar um bloco, edite o VHDL. Se mudar portas, regenere o símbolo em File → Create/Update → Create Symbol Files for Current File e atualize o bloco no BDF. Compile em Processing → Start Compilation.
 4. Em Tools → Programmer, selecione USB-Blaster e JTAG. Confira o modelo da FPGA, escolha o arquivo da placa em prontos ou o novo output_files/integrador.sof, marque Program/Configure e clique Start. O SOF é volátil. As cópias em prontos correspondem à compilação entregue e não são atualizadas pelo script.
 5. Após fechar as ferramentas, subst Q: /D desfaz o mapeamento criado nesta sessão. Repita o primeiro comando após reiniciar. A instalação padrão usada é C:\altera\13.0sp1. O parâmetro -Altera permite outra raiz.
@@ -42,7 +44,7 @@ Pinagem baseada nos PDFs de work. Na DE2 as descrições de clock e dados PS/2 a
 | 100 | Estado Mealy, saída Mealy, ativo da senha, progresso 010 | LEDG2..0 mostram progresso, 3 mostra senha, 4 mostra saída Mealy e 7..5 os três bits baixos do estado. HEX3 traz o estado completo. |
 | 101 | Prefixo F0 após soltar e make nos dois dígitos baixos | LEDG mostra make. LEDR6..0 mostra os sete bits baixos do último byte de soltura. Pressione A para 001C e solte para F01C. |
 | 110 | Histórico bruto, bits 15..0 | LEDR6..0 traz 32..26. SW0 em 0 mostra 25..18 em LEDG. Em 1 mostra 17..16 em LEDG1..0. |
-| 111 | Make e SW em hexadecimal | Espelha SW. Útil para conferir WASD e seleção VGA. |
+| 111 | Tipo e percentual ou frequência do SPWM | SW7..6 seleciona serra, triangular, complementar ou SPWM. LEDG7 destaca a saída. |
 
 Fora de 101 e 110, LEDR6 indica execução, LEDR5 pisca a 0,5 Hz, LEDR4 acende em 15 e LEDR3..0 contam a 2 Hz. A página só seleciona o que aparece. As chaves afetam também os outros blocos em paralelo.
 
@@ -67,7 +69,7 @@ Em src/contadores.vhd o contador de quatro bits transborda naturalmente. Para co
 
 ### Máquinas de estados
 
-Após reset, entre na página 100 e forneça um passo por valor. O detector 010 percorre INICIO → VI_0 → VI_01 → VI_010. Acompanhe 0 → 1 → 3 → 7 no dígito direito. Dois zeros iniciais dão 1 → 0. Um passo após a detecção também reinicia. Na senha, F ativa HEX1, A e 4 mantêm a saída e 2 a desativa. A saída Moore depende do estado registrado.
+Após reset, entre na página 100 e forneça um passo por valor. O detector 010 percorre INICIO → UM → DOIS → COMPLETO. Acompanhe 0 → 1 → 3 → 7 no dígito direito. Dois zeros iniciais dão 1 → 0. Um passo após a detecção também reinicia. Na senha, F ativa HEX1, A e 4 mantêm a saída e 2 a desativa. A saída Moore depende do estado registrado.
 
 Na Mealy, A até N, sem K, recebem códigos 1 a D. A tabela ARCOS em fsm_mealy.vhd contém destino e saída por entrada. Em A, altere SW0 de 0 para 1 sem apertar KEY2. HEX2 muda para 1 e HEX3 permanece 1. No passo, HEX3 passa a 2, estado B. A saída é combinacional e o estado só avança no passo.
 
@@ -79,9 +81,9 @@ video usa 800×525 posições por quadro e 25 MHz de pixel, cerca de 59,52 Hz. H
 
 ## Reaproveitamento e validação
 
-- De work/AP2 vieram botoes, fsm_mealy e fsm_moore. O detector 010 passou a zerar no erro conforme a lista. De work/prat3/DE1 veio hex_shift_decouder com o glifo P corrigido. painel adapta a tabela hexadecimal da AP1.
+- De work/AP2 vieram botoes, fsm_mealy, fsm_moore, pwm e spwm. O bloco modulacao conecta as portadoras à página 7. O detector 010 passou a zerar no erro conforme a lista. De work/prat3/DE1 veio hex_shift_decouder com o glifo P corrigido. painel adapta a tabela hexadecimal da AP1.
 - De work/prat6 vieram plot_imagem e imagem.mif. A temporização e a centralização de praticaVGA foram adaptadas para um domínio de clock. O receptor amplia a lógica da AP1 com sincronização, paridade, histórico e tratamento de soltura. Os divisores e contadores foram reescritos para usar habilitações.
-- Quartus II 13.0 SP1 compilou os dois BDFs com zero erros. Cada versão usa 1.232 elementos lógicos e 129.600 bits de memória. Margem de setup no modelo lento de 4,963 ns na DE1 e 7,188 ns na DE2. As 171 atribuições coincidiram com os relatórios .pin.
-- Houve 8 avisos na DE1 e 10 na DE2. Incluem licença, jitter, cargas de saída sem especificação e a ROM inicializada pelo atributo ram_init_file. Na DE2 VGA_SYNC fica intencionalmente em zero. O SDC restringe o clock interno a 20 ns. A temporização externa dos periféricos e a imagem física ainda precisam de teste em bancada.
-- Execute o comando Simular e procure PASSOU. O ModelSim testa os blocos em sim/bancada.vhd, acelera a hora com pulsos injetados, cobre os 256 pares do comparador e verifica as FSM, anel, paridade, soltura, movimento e um quadro de vídeo. A ROM depende do MIF no Quartus. O teste de vídeo usa o retângulo e não valida o conteúdo da foto, o DAC físico ou os botões.
+- Quartus II 13.0 SP1 compilou os dois BDFs com zero erros. A DE1 usa 1.620 elementos lógicos e a DE2 usa 1.619. Cada uma usa 129.600 bits de memória. Margem de setup no modelo lento de 4,650 ns na DE1 e 6,975 ns na DE2. As 171 atribuições coincidiram com os relatórios .pin.
+- Houve 12 avisos na DE1 e 14 na DE2. Quatro correspondem às condições constantes que escolhem o sentido dos contadores e do anel. Incluem licença, jitter, cargas de saída sem especificação e a ROM inicializada pelo atributo ram_init_file. Na DE2 VGA_SYNC fica intencionalmente em zero. O SDC restringe o clock interno a 20 ns. A temporização externa dos periféricos e a imagem física ainda precisam de teste em bancada.
+- Use Testar para validar a configuração editada. Execute o comando Simular com os padrões de fábrica e procure PASSOU. O ModelSim testa os blocos em sim/bancada.vhd, acelera a hora com pulsos injetados, cobre os 256 pares do comparador e verifica as FSM, anel, paridade, soltura, movimento e um quadro de vídeo. A ROM depende do MIF no Quartus. O teste de vídeo usa o retângulo e não valida o conteúdo da foto, o DAC físico ou os botões.
 - Abra sim/vsim.wlf no ModelSim após rodar. Observe estado e sw nos primeiros 200 ns. Entre 0,07 e 3,16 ms, compare ck, d, novo e hist. O primeiro quadro tem paridade inválida e deve ser descartado. Entre 16,8 e 33,6 ms, confira hs, vs, ativo e rgb. Em um quadro são 307.200 pixels ativos, 50.400 posições com HS baixo, 1.600 com VS baixo e 180.224 pixels azuis.

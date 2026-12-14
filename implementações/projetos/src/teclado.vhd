@@ -1,4 +1,5 @@
 library ieee;
+use work.config_prova.all;
 use ieee.std_logic_1164.all;
 use ieee.numeric_std.all;
 
@@ -22,7 +23,7 @@ architecture rtl of teclado is
   signal frame : std_logic_vector(9 downto 0);
   signal hist : std_logic_vector(32 downto 0) := (others=>'0');
   signal i : natural range 0 to 10 := 0;
-  signal espera : natural range 0 to 100000 := 0;
+  signal espera : natural range 0 to (50*TIMEOUT_US) := 0;
   signal soltando,par : std_logic := '0';
 begin
   quadros <= hist;
@@ -56,8 +57,8 @@ begin
           else soltando<='0';
           end if;
         end if;
-      elsif espera=100000 then
-        i<=0; soltando<='0'; -- descarta quadro interrompido apos 2 ms
+      elsif espera=(50*TIMEOUT_US) then
+        i<=0; soltando<='0'; -- descarta quadro interrompido apos TIMEOUT_US
       else espera<=espera+1;
       end if;
     end if;

@@ -1,65 +1,62 @@
-library IEEE;
-use IEEE.std_logic_1164.all;
+library ieee;
+use ieee.std_logic_1164.all;
+use work.config_prova.all;
 
 entity hex_shift_decouder is
-  port ( 
-      shift       : in  std_logic_vector(3 downto 0);
-      hex_shifter : out std_logic_vector(27 downto 0)
+  port (
+    shift : in std_logic_vector(3 downto 0);
+    hex_shifter : out std_logic_vector(27 downto 0)
   );
-end entity hex_shift_decouder;
+end entity;
 
-architecture rtl2 of hex_shift_decouder is
-
-  signal i : natural range 0 to 3 := 3;
-
-
-  type t_display_array is array (20 downto 0) of std_logic_vector(6 downto 0);
- 
-  constant DISPLAY : t_display_array := (
-      "0001100", -- P (i = 20)
-      "1000011", -- J (i = 19)
-      "1111001", -- I (i = 18)
-      "0001001", -- H (i = 17)
-      "1000010", -- G (i = 16)
-      "0001110", -- F (i = 15)
-      "0000110", -- E (i = 14)
-      "0100001", -- D/d (i = 13)
-      "1000110", -- C (i = 12)
-      "0000011", -- B/b (i = 11)
-      "0001000", -- A (i = 10)
-      "0010000", -- 9 (i = 9)
-      "0000000", -- 8 (i = 8)
-      "1111000", -- 7 (i = 7)
-      "0000010", -- 6 (i = 6)
-      "0010010", -- 5 (i = 5)
-      "0011001", -- 4 (i = 4)
-      "0110000", -- 3 (i = 3)
-      "0100100", -- 2 (i = 2)
-      "1111001", -- 1 (i = 1)
-      "1000000"  -- 0 (i = 0)
-  );
-
- 
-  signal FPGA : std_logic_vector(27 downto 0);
-
+architecture rtl of hex_shift_decouder is
+  subtype glifo is std_logic_vector(6 downto 0);
+  -- gfedcba, zero acende. Para outra letra, desenhe os segmentos aqui.
+  function letra(c:character) return glifo is
+  begin
+    case c is
+      when '0' | 'O' => return "1000000";
+      when '1' | 'I' => return "1111001";
+      when '2' | 'Z' => return "0100100";
+      when '3' => return "0110000";
+      when '4' => return "0011001";
+      when '5' | 'S' => return "0010010";
+      when '6' => return "0000010";
+      when '7' => return "1111000";
+      when '8' => return "0000000";
+      when '9' | 'Q' => return "0010000";
+      when 'A' => return "0001000";
+      when 'B' => return "0000011";
+      when 'C' => return "1000110";
+      when 'D' => return "0100001";
+      when 'E' => return "0000110";
+      when 'F' => return "0001110";
+      when 'G' => return "1000010";
+      when 'H' | 'X' => return "0001001";
+      when 'J' => return "1100001";
+      when 'L' => return "1000111";
+      when 'N' => return "0101011";
+      when 'P' => return "0001100";
+      when 'R' => return "0101111";
+      when 'T' => return "0000111";
+      when 'U' => return "1000001";
+      when 'V' => return "1100011";
+      when 'Y' => return "0010001";
+      when '-' => return "0111111";
+      when ' ' => return "1111111";
+      when others => return "0111111"; -- K, M e W nao cabem em sete segmentos
+    end case;
+  end;
+  constant texto : string := PALAVRA_PROVA & "   ";
+  constant base : std_logic_vector(27 downto 0) :=
+    letra(texto(1)) & letra(texto(2)) & letra(texto(3)) & letra(texto(4));
 begin
-
-  hex_shifter <= FPGA;
-
-
-  with shift select
-      i <= 3 when "1000",
-           2 when "0100",
-           1 when "0010",
-           0 when "0001",
-           3 when others;
-        
-  
-  with i select
-      FPGA <= DISPLAY(15) & DISPLAY(20) & DISPLAY(16) & DISPLAY(10) when 3,
-              DISPLAY(10) & DISPLAY(15) & DISPLAY(20) & DISPLAY(16) when 2,
-              DISPLAY(16) & DISPLAY(10) & DISPLAY(15) & DISPLAY(20) when 1,
-              DISPLAY(20) & DISPLAY(16) & DISPLAY(10) & DISPLAY(15) when 0,
-              (others => '1') when others;
-
-end architecture rtl2;
+  assert PALAVRA_PROVA'length>=1 and PALAVRA_PROVA'length<=4
+    report "Use de 1 a 4 caracteres" severity failure;
+  -- Cada posicao circular equivale a sete fios do barramento.
+  with shift select hex_shifter <=
+    base(6 downto 0) & base(27 downto 7) when "0100",
+    base(13 downto 0) & base(27 downto 14) when "0010",
+    base(20 downto 0) & base(27 downto 21) when "0001",
+    base when others;
+end architecture;

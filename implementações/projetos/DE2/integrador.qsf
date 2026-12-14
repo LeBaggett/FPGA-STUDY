@@ -6,6 +6,10 @@ set_global_assignment -name RESERVE_ALL_UNUSED_PINS "AS INPUT TRI-STATED"
 set_global_assignment -name BDF_FILE integrador.bdf
 set_global_assignment -name SDC_FILE tempo.sdc
 set_global_assignment -name MIF_FILE imagem.mif
+set_global_assignment -name VHDL_FILE ../src/config_prova.vhd
+set_global_assignment -name VHDL_FILE ../src/pwm.vhd
+set_global_assignment -name VHDL_FILE ../src/spwm.vhd
+set_global_assignment -name VHDL_FILE ../src/modulacao.vhd
 set_global_assignment -name VHDL_FILE ../src/botoes.vhd
 set_global_assignment -name VHDL_FILE ../src/fsm_moore.vhd
 set_global_assignment -name VHDL_FILE ../src/fsm_mealy.vhd

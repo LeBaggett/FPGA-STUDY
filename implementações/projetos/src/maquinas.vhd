@@ -1,4 +1,5 @@
 library ieee;
+use work.config_prova.all;
 use ieee.std_logic_1164.all;
 use ieee.numeric_std.all;
 
@@ -22,5 +23,7 @@ begin
   grafo: entity work.mealy_grafo port map(CLOCK_50,rst,passo,ch(0),estado(4),estado(8 downto 5));
   a <= unsigned(ch(7 downto 4));
   b <= unsigned(ch(3 downto 0));
-  compara <= "100" when a<b else "010" when a=b else "001";
+  -- O bit mais alto vale -8 no modo signed.
+  compara <= "100" when (COM_SINAL and signed(a)<signed(b)) or
+                        (not COM_SINAL and a<b) else "010" when a=b else "001";
 end architecture;

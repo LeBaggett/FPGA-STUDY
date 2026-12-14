@@ -1,6 +1,6 @@
 param(
     [ValidateSet('DE1','DE2')][string]$Kit = 'DE1',
-    [ValidateSet('Compilar','Simular','Mapear')][string]$Acao = 'Mapear',
+    [ValidateSet('Compilar','Simular','Testar','Mapear')][string]$Acao = 'Mapear',
     [string]$Altera = 'C:\altera\13.0sp1'
 )
 $ErrorActionPreference = 'Stop'
@@ -30,11 +30,13 @@ try {
             & "$bin\quartus_sh.exe" --flow compile integrador
             if ($LASTEXITCODE -ne 0) { throw 'Erro de compilacao.' }
         }
-        'Simular' {
+        { @('Simular','Testar') -contains $_ } {
             Set-Location "$drive\sim"
-            & "$Altera\modelsim_ase\win32aloem\vsim.exe" -c -do testar.do
+            & "$Altera\modelsim_ase\win32aloem\vsim.exe" -c -do $(if ($Acao -eq 'Testar') { 'prova.do' } else { 'testar.do' })
             if ($LASTEXITCODE -ne 0) { throw 'Falha na simulacao.' }
         }
     }
 } finally { Pop-Location }
+
+
 

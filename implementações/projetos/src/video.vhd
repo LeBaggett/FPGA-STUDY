@@ -1,4 +1,5 @@
 library ieee;
+use work.config_prova.all;
 use ieee.std_logic_1164.all;
 use ieee.numeric_std.all;
 
@@ -75,7 +76,7 @@ begin
               elsif x=64 or x=575 or y=64 or y=415 then rgb<=x"888";
               end if;
             end if;
-            if ch(7)='1' and x>=a and x<a+32 and y>=b and y<b+32 then rgb<=tinta; end if;
+            if ch(7)='1' and x>=a and x<a+LADO and y>=b and y<b+LADO then rgb<=tinta; end if;
           end if;
         end if;
       end if;

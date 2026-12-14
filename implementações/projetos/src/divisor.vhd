@@ -1,4 +1,5 @@
 library ieee;
+use work.config_prova.all;
 use ieee.std_logic_1164.all;
 use ieee.numeric_std.all;
 
@@ -13,11 +14,11 @@ entity divisor is
 end entity;
 
 architecture rtl of divisor is
-  constant LIMITE : positive := 25000000;
+  constant LIMITE : positive := 50000*PASSO_MS;
   signal n : natural range 0 to LIMITE-1 := 0;
   signal fase, luz : std_logic := '0';
 begin
-  -- 25 milhoes de ciclos = 0,5 s. Enables duram somente 20 ns.
+  -- 50 mil ciclos por ms. Enables duram somente 20 ns.
   meio <= '1' when n=LIMITE-1 else '0';
   segundo <= fase when n=LIMITE-1 else '0';
   pisca <= luz;

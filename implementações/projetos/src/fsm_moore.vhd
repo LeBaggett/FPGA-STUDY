@@ -1,4 +1,5 @@
 library ieee;
+use work.config_prova.all;
 use ieee.std_logic_1164.all;
 
 entity moore_010 is
@@ -9,7 +10,7 @@ entity moore_010 is
 end entity;
 
 architecture rtl of moore_010 is
-    type estado_t is (INICIO, VI_0, VI_01, VI_010);
+    type estado_t is (INICIO, UM, DOIS, COMPLETO);
     signal estado : estado_t;
 begin
     process(clk)
@@ -19,33 +20,35 @@ begin
                 estado <= INICIO;
             elsif passo = '1' then
                 case estado is
-                    when INICIO | VI_01 =>
-                        if bit_in = '0' then
-                            if estado = VI_01 then
-                                estado <= VI_010;
+                    when INICIO | DOIS =>
+                        if (estado=INICIO and bit_in=SEQUENCIA(2)) or
+                           (estado=DOIS and bit_in=SEQUENCIA(0)) then
+                            if estado = DOIS then
+                                estado <= COMPLETO;
                             else
-                                estado <= VI_0;
+                                estado <= UM;
                             end if;
                         else
                             estado <= INICIO;
                         end if;
-                    when VI_0 =>
+                    when UM =>
                         -- A lista exige reinicio sem sobreposicao em caso de erro.
-                        if bit_in = '1' then estado <= VI_01;
+                        if bit_in=SEQUENCIA(1) then estado <= DOIS;
                         else estado <= INICIO;
                         end if;
-                    when VI_010 => estado <= INICIO;
+                    when COMPLETO => estado <= INICIO;
                 end case;
             end if;
         end if;
     end process;
 
     with estado select progresso <=
-        "000" when INICIO, "001" when VI_0,
-        "011" when VI_01, "111" when VI_010;
+        "000" when INICIO, "001" when UM,
+        "011" when DOIS, "111" when COMPLETO;
 end architecture;
 
 library ieee;
+use work.config_prova.all;
 use ieee.std_logic_1164.all;
 
 entity moore_codigo is
@@ -57,7 +60,7 @@ entity moore_codigo is
 end entity;
 
 architecture rtl of moore_codigo is
-    type estado_t is (INATIVO, ATIVADO, VI_10, VI_10_4);
+    type estado_t is (INATIVO, ATIVADO, PRIMEIRO_OK, SEGUNDO_OK);
     signal estado : estado_t;
 begin
     process(clk)
@@ -68,15 +71,15 @@ begin
             elsif passo = '1' then
                 case estado is
                     when INATIVO =>
-                        if entrada = x"F" then estado <= ATIVADO; end if;
+                        if entrada = LIGAR then estado <= ATIVADO; end if;
                     when ATIVADO =>
-                        if entrada = x"A" then estado <= VI_10; end if;
-                    when VI_10 =>
-                        if entrada = x"4" then estado <= VI_10_4;
+                        if entrada = DESLIGAR(11 downto 8) then estado <= PRIMEIRO_OK; end if;
+                    when PRIMEIRO_OK =>
+                        if entrada = DESLIGAR(7 downto 4) then estado <= SEGUNDO_OK;
                         else estado <= ATIVADO;
                         end if;
-                    when VI_10_4 =>
-                        if entrada = x"2" then estado <= INATIVO;
+                    when SEGUNDO_OK =>
+                        if entrada = DESLIGAR(3 downto 0) then estado <= INATIVO;
                         else estado <= ATIVADO;
                         end if;
                 end case;

@@ -1,4 +1,5 @@
 library ieee;
+use work.config_prova.all;
 use ieee.std_logic_1164.all;
 use ieee.numeric_std.all;
 
@@ -19,6 +20,8 @@ entity painel is
     prefixo : in std_logic_vector(7 downto 0);
     ultimo : in std_logic_vector(7 downto 0);
     quadros : in std_logic_vector(32 downto 0);
+    ondas : in std_logic_vector(7 downto 0);
+    leitura : in std_logic_vector(15 downto 0);
     HEX0 : out std_logic_vector(6 downto 0);
     HEX1 : out std_logic_vector(6 downto 0);
     HEX2 : out std_logic_vector(6 downto 0);
@@ -40,7 +43,7 @@ architecture rtl of painel is
   signal maximo : std_logic;
 begin
   janela <= quadros(25 downto 18) when ch(0)='0' else "000000" & quadros(17 downto 16);
-  maximo <= '1' when binario=x"F" else '0';
+  maximo <= '1' when unsigned(binario)=MAX_BIN else '0';
   LEDR(9 downto 7)<=modo;
   LEDR(6 downto 0)<=ultimo(6 downto 0) when modo="101" else
                     quadros(32 downto 26) when modo="110" else rodando & pisca & maximo & binario;
@@ -49,6 +52,7 @@ begin
     "00000" & compara when "011",
     estado(7 downto 0) when "100",
     makecode when "101",
+    ondas when "111",
     janela when "110",
     ch when others;
   with modo select valor <=
@@ -58,6 +62,7 @@ begin
     estado(8 downto 5) & "000" & estado(4) & "000" & estado(3) & '0' & estado(2 downto 0) when "100",
     prefixo & makecode when "101",
     quadros(15 downto 0) when "110",
+    leitura when "111",
     makecode & ch when others;
   -- Na pagina 6 os dois bits restantes ficam disponiveis via SW0.
   displays: for k in 0 to 3 generate
