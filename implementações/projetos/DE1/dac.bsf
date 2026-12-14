@@ -1,0 +1,7 @@
+(header "symbol" (version "1.1"))
+(symbol (rect 16 16 256 152)(text "dac" (rect 16 0 37 12)(font "Arial" ))(text "u8" (rect 20 122 34 134)(font "Arial" ))
+(port (pt 0 40)(input)(text "rgb[11..0]" (rect 0 0 70 12)(font "Arial" ))(text "rgb[11..0]" (rect 20 34 90 46)(font "Arial" ))(line (pt 0 40)(pt 16 40)(line_width 3)))
+(port (pt 240 40)(output)(text "VGA_R[3..0]" (rect 0 0 77 12)(font "Arial" ))(text "VGA_R[3..0]" (rect 143 34 220 46)(font "Arial" ))(line (pt 240 40)(pt 224 40)(line_width 3)))
+(port (pt 240 64)(output)(text "VGA_G[3..0]" (rect 0 0 77 12)(font "Arial" ))(text "VGA_G[3..0]" (rect 143 58 220 70)(font "Arial" ))(line (pt 240 64)(pt 224 64)(line_width 3)))
+(port (pt 240 88)(output)(text "VGA_B[3..0]" (rect 0 0 77 12)(font "Arial" ))(text "VGA_B[3..0]" (rect 143 82 220 94)(font "Arial" ))(line (pt 240 88)(pt 224 88)(line_width 3)))
+(drawing (rectangle (rect 16 16 224 120))))

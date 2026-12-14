@@ -1,0 +1,8 @@
+(header "symbol" (version "1.1"))
+(symbol (rect 16 16 256 152)(text "divisor" (rect 16 0 65 12)(font "Arial" ))(text "u1" (rect 20 122 34 134)(font "Arial" ))
+(port (pt 0 40)(input)(text "CLOCK_50" (rect 0 0 56 12)(font "Arial" ))(text "CLOCK_50" (rect 20 34 76 46)(font "Arial" ))(line (pt 0 40)(pt 16 40)))
+(port (pt 0 64)(input)(text "rst" (rect 0 0 21 12)(font "Arial" ))(text "rst" (rect 20 58 41 70)(font "Arial" ))(line (pt 0 64)(pt 16 64)))
+(port (pt 240 40)(output)(text "meio" (rect 0 0 28 12)(font "Arial" ))(text "meio" (rect 192 34 220 46)(font "Arial" ))(line (pt 240 40)(pt 224 40)))
+(port (pt 240 64)(output)(text "segundo" (rect 0 0 49 12)(font "Arial" ))(text "segundo" (rect 171 58 220 70)(font "Arial" ))(line (pt 240 64)(pt 224 64)))
+(port (pt 240 88)(output)(text "pisca" (rect 0 0 35 12)(font "Arial" ))(text "pisca" (rect 185 82 220 94)(font "Arial" ))(line (pt 240 88)(pt 224 88)))
+(drawing (rectangle (rect 16 16 224 120))))
