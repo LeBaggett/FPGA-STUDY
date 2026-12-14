@@ -1,5 +1,7 @@
 # Guia de prova • o que editar e como demonstrar
 
+[Início](README.md) · [Arquitetura e motivos](ARQUITETURA.md) · [Compilar e simular](BANCADA.md)
+
 **Comece em [src/config_prova.vhd](src/config_prova.vhd).** Procure a constante com Ctrl+F e altere só o valor após `:=`. Preserve o ponto e vírgula. O arquivo é comum a DE1 e DE2. Se o Quartus já estava aberto durante a atualização, reabra o QPF para carregar os novos arquivos.
 
 1. Defina PAGINA_INICIAL entre 0 e 7 para abrir direto no exercício. Os passos abaixo consideram o padrão 0.
@@ -7,6 +9,38 @@
 3. Compile o kit pelo Quartus ou com `./projeto.ps1 -Kit DE1 -Acao Compilar` (troque DE1 por DE2 conforme a placa).
 4. Grave **output_files/integrador.sof do kit recompilado**. Os arquivos em prontos continuam com os valores de fábrica.
 5. Pressione KEY0. Use KEY3 para avançar até LEDR9..7 indicarem a página. KEY1 pausa ou retoma as contagens e o movimento, além de apagar as saídas PWM do painel. KEY2 avança as três FSM simultaneamente. As chaves são compartilhadas e o VGA permanece ativo.
+
+## Botões e páginas com a configuração original
+
+
+- **KEY0** reinicia e volta à página configurada (0 por padrão) em execução. O raster VGA continua sincronizado.
+- **KEY1** pausa ou retoma contadores, anéis, cor e movimento. O divisor, o teclado e as FSM continuam funcionando. A retomada usa o próximo pulso global.
+- **KEY2** amostra SW0 e SW3..0 nas três máquinas simultaneamente. Ajuste as chaves antes de apertar.
+- **KEY3** avança uma página módulo 8. LEDR9..7 mostram a página em binário. O filtro exige estabilidade de 10 ms ao pressionar e soltar.
+
+| Página | HEX3 até HEX0 | LEDG e exercício |
+|---|---|---|
+| 000 | MMSS | Espelha SW. Veja 0059 virar 0100 e 5959 virar 0000. |
+| 001 | Contagem decimal 00 a 20, zero e contador hexadecimal | Espelha SW. Compare o último dígito com LEDR3..0. |
+| 010 | FPGA em rotação | SW1 habilita o anel em LEDG3..0. SW0 em 1 gira a palavra à direita a cada segundo, em 0 à esquerda a cada meio segundo. |
+| 011 | 0A0B, com A e B em hexadecimal | A = SW7..4, B = SW3..0. LEDG2 indica menor, LEDG1 igual, LEDG0 maior. Teste 34, 44 e 54 em hexadecimal. |
+| 100 | Estado Mealy, saída Mealy, ativo da senha, progresso 010 | LEDG2..0 mostram progresso, 3 mostra senha, 4 mostra saída Mealy e 7..5 os três bits baixos do estado. HEX3 traz o estado completo. |
+| 101 | Prefixo F0 após soltar e make nos dois dígitos baixos | LEDG mostra make. LEDR6..0 mostra os sete bits baixos do último byte de soltura. Pressione A para 001C e solte para F01C. |
+| 110 | Histórico bruto, bits 15..0 | LEDR6..0 traz 32..26. SW0 em 0 mostra 25..18 em LEDG. Em 1 mostra 17..16 em LEDG1..0. |
+| 111 | Tipo e percentual ou frequência do SPWM | SW7..6 seleciona serra, triangular, complementar ou SPWM. LEDG7 destaca a saída. |
+
+Fora de 101 e 110, LEDR6 indica execução, LEDR5 pisca a 0,5 Hz, LEDR4 acende em MAX_BIN (15 por padrão) e LEDR3..0 contam a 2 Hz. A página só seleciona o que aparece. As chaves afetam também os outros blocos em paralelo.
+
+### VGA independente da página
+
+| SW7..6 | Resultado |
+|---|---|
+| 00 | Imagem 120×90 centralizada. SW1..0 seleciona 1×, 2×, 4× ou 8×. Em 8× há recorte central. |
+| 01 | Retângulo 512×352 muda de cor a cada segundo, percorrendo sete cores. |
+| 10 | Quadrado 32×32 percorre o contorno interno em sentido horário, dois pixels por quadro. |
+| 11 | W sobe, S desce, A vai à esquerda e D à direita. Cada make move oito pixels, limitado à tela. |
+
+Use teclado PS/2 com códigos do conjunto 2. Repetição depende do teclado. O receptor trata teclas convencionais, ignora E0 como comando e não implementa sequências especiais completas. Fora do modo manual a posição manual continua recebendo comandos.
 
 ## Receitas rápidas
 
