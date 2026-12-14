@@ -1,5 +1,7 @@
 # Simulado da prova em dois projetos independentes
 
+[Guia de todos os módulos, portas, pinos e implementação](GUIA_MODULOS_PINOS.md)
+
 Os projetos ficam em `implementações/PROVA_Q1` e `implementações/PROVA_Q2`. Cada um contém fontes próprios em `src` e versões DE1 e DE2. O topo de cada versão é `topo.vhd`.
 
 ## Questão 1 — teclado, divisores, contador HEX e PWM/SPWM
