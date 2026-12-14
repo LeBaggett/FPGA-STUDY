@@ -8,3 +8,8 @@ sim/transcript
 sim/modelsim.ini
 sim/*.wlf
 sim/*.log
+**/sim/work/
+**/sim/transcript
+**/sim/modelsim.ini
+**/sim/*.wlf
+**/sim/*.log
